@@ -1,4 +1,7 @@
 import * as admin from 'firebase-admin';
+import { getFirestore } from 'firebase-admin/firestore';
+
+const privateKey = process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n');
 
 // Initialize Firebase Admin App if it hasn't been initialized yet
 if (!admin.apps.length) {
@@ -7,8 +10,7 @@ if (!admin.apps.length) {
       credential: admin.credential.cert({
         projectId: process.env.FIREBASE_PROJECT_ID,
         clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-        // Replace literal \n with actual newlines for the private key
-        privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
+        privateKey,
       }),
     });
   } catch (error) {
@@ -16,14 +18,7 @@ if (!admin.apps.length) {
   }
 }
 
-// The Firebase Console created the database with ID "default" instead of "(default)"
-export const db = new admin.firestore.Firestore({
-  projectId: process.env.FIREBASE_PROJECT_ID,
-  credentials: {
-    client_email: process.env.FIREBASE_CLIENT_EMAIL,
-    private_key: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-  },
-  databaseId: 'default'
-});
+// Use getFirestore with the initialized app and custom database ID "default"
+export const db = getFirestore(admin.app(), 'default');
 
 export { admin };
