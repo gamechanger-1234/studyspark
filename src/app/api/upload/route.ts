@@ -81,8 +81,10 @@ export async function POST(request: NextRequest) {
       resource: { _id: docRef.id, ...resourceData }
     }, { status: 201 });
 
-  } catch (error) {
-    console.error('Upload Error:', error);
-    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  } catch (error: any) {
+    console.error('Upload Error:', error?.message ?? error);
+    console.error('Stack:', error?.stack);
+    const message = error?.message ?? 'Internal Server Error';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
