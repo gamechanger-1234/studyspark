@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Study Spark",
   description: "Igniting minds, one paper at a time. Access & Share Previous Year Question Papers.",
+  verification: {
+    google: "kyRDDSMaswZgK5QignirxSqMLafsOyrYfEUWBnlnuVg",
+  },
 };
 
 export default function RootLayout({
